@@ -1,18 +1,20 @@
 package vehicules;
 
-public class Vehicule {
-    private String immatriculation;
-    private String marque;
-    private String modele;
-    private int kilometrage;
-    private double tarifJournalier;
-    private boolean disponible;
+import java.util.Objects;
 
+public class Vehicule {
     private static int compteurVehicules = 0;
     public static final String DEVISE = "EUR";
 
+    protected String immatriculation;
+    protected String marque;
+    protected String modele;
+    protected int kilometrage;
+    protected double tarifJournalier;
+    protected boolean disponible;
+
     public Vehicule() {
-        System.out.println("Constructeur par defaut appele");
+        System.out.println("Constructeur par défaut appelé");
         this.immatriculation = "N/A";
         this.marque = "N/A";
         this.modele = "N/A";
@@ -23,23 +25,18 @@ public class Vehicule {
     }
 
     public Vehicule(String immat, String marque, String modele, double tarif) {
-        System.out.println("Constructeur d'initialisation appele");
+        System.out.println("Constructeur d'initialisation appelé");
         this.immatriculation = immat;
         this.marque = marque;
         this.modele = modele;
         this.kilometrage = 0;
-        if (tarif >= 0) {
-            this.tarifJournalier = tarif;
-        } else {
-            System.out.println("Erreur : le tarif ne peut pas etre negatif.");
-            this.tarifJournalier = 0.0;
-        }
+        this.tarifJournalier = tarif;
         this.disponible = true;
         compteurVehicules++;
     }
 
     public Vehicule(Vehicule v) {
-        System.out.println("Constructeur de copie appele");
+        System.out.println("Constructeur de copie appelé");
         if (v != null) {
             this.immatriculation = v.immatriculation;
             this.marque = v.marque;
@@ -58,12 +55,28 @@ public class Vehicule {
         compteurVehicules++;
     }
 
+    public void rouler(int km) {
+        if (km > 0) {
+            this.kilometrage += km;
+        }
+    }
+
+    public void afficherInfos() {
+        System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='" + marque
+                + "', modele='" + modele + "', km=" + kilometrage + ", tarif=" + tarifJournalier
+                + ", disponible=" + disponible + "}");
+    }
+
+    public static int getCompteurVehicules() {
+        return compteurVehicules;
+    }
+
     public String getImmatriculation() {
-        return this.immatriculation;
+        return immatriculation;
     }
 
     public String getMarque() {
-        return this.marque;
+        return marque;
     }
 
     public void setMarque(String marque) {
@@ -71,7 +84,7 @@ public class Vehicule {
     }
 
     public String getModele() {
-        return this.modele;
+        return modele;
     }
 
     public void setModele(String modele) {
@@ -79,80 +92,54 @@ public class Vehicule {
     }
 
     public int getKilometrage() {
-        return this.kilometrage;
+        return kilometrage;
     }
 
     public void setKilometrage(int kilometrage) {
-        if (kilometrage >= 0) {
-            this.kilometrage = kilometrage;
+        if (kilometrage < 0) {
+            System.out.println("Erreur : le kilométrage ne peut pas être négatif");
         } else {
-            System.out.println("Erreur : le kilometrage ne peut pas etre negatif.");
+            this.kilometrage = kilometrage;
         }
     }
 
     public double getTarifJournalier() {
-        return this.tarifJournalier;
+        return tarifJournalier;
     }
 
     public void setTarifJournalier(double tarifJournalier) {
-        if (tarifJournalier >= 0) {
-            this.tarifJournalier = tarifJournalier;
+        if (tarifJournalier < 0) {
+            System.out.println("Erreur : le tarif ne peut pas être négatif");
         } else {
-            System.out.println("Erreur : le tarif journalier ne peut pas etre negatif.");
+            this.tarifJournalier = tarifJournalier;
         }
     }
 
     public boolean isDisponible() {
-        return this.disponible;
+        return disponible;
     }
 
     public void setDisponible(boolean disponible) {
         this.disponible = disponible;
     }
 
-    public static int getCompteurVehicules() {
-        return compteurVehicules;
-    }
-
-    public void rouler(int km) {
-        if (km > 0) {
-            this.kilometrage = this.kilometrage + km;
-        } else {
-            System.out.println("Erreur : le nombre de km doit etre positif.");
-        }
-    }
-
-    public void afficherInfos() {
-        System.out.println(this.toString());
-    }
-
     @Override
     public String toString() {
-        return String.format("[%s] %s %s %d km %.2f %s/jour - %s",
-                this.immatriculation, this.marque, this.modele, this.kilometrage,
-                this.tarifJournalier, DEVISE, this.disponible ? "DISPONIBLE" : "INDISPONIBLE");
+        return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s",
+                immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,
+                disponible ? "DISPONIBLE" : "INDISPONIBLE");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || this.getClass() != obj.getClass()) {
-            return false;
-        }
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
         Vehicule autre = (Vehicule) obj;
-        if (this.immatriculation == null) {
-            return autre.immatriculation == null;
-        }
         return this.immatriculation.equals(autre.immatriculation);
     }
 
     @Override
     public int hashCode() {
-        if (this.immatriculation == null) {
-            return 0;
-        }
-        return this.immatriculation.hashCode();
+        return Objects.hash(immatriculation);
     }
 }

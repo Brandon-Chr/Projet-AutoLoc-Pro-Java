@@ -1,16 +1,18 @@
 package clients;
 
-public class Client {
-    private String nom;
-    private String prenom;
-    private String numeroPermis;
-    private String telephone;
-    private int anneeNaissance;
+import java.util.Objects;
 
+public class Client {
     private static int compteurClients = 0;
 
+    protected String nom;
+    protected String prenom;
+    protected String numeroPermis;
+    protected String telephone;
+    protected int anneeNaissance;
+
     public Client() {
-        System.out.println("Constructeur par defaut Client appele");
+        System.out.println("Constructeur par défaut Client appelé");
         this.nom = "N/A";
         this.prenom = "N/A";
         this.numeroPermis = "N/A";
@@ -20,22 +22,17 @@ public class Client {
     }
 
     public Client(String nom, String prenom, String numeroPermis, String telephone, int anneeNaissance) {
-        System.out.println("Constructeur d'initialisation Client appele");
+        System.out.println("Constructeur d'initialisation Client appelé");
         this.nom = nom;
         this.prenom = prenom;
         this.numeroPermis = numeroPermis;
         this.telephone = telephone;
-        if (anneeNaissance > 1900 && anneeNaissance <= 2026) {
-            this.anneeNaissance = anneeNaissance;
-        } else {
-            System.out.println("Erreur : annee de naissance invalide.");
-            this.anneeNaissance = 2000;
-        }
+        this.anneeNaissance = anneeNaissance;
         compteurClients++;
     }
 
     public Client(Client c) {
-        System.out.println("Constructeur de copie Client appele");
+        System.out.println("Constructeur de copie Client appelé");
         if (c != null) {
             this.nom = c.nom;
             this.prenom = c.prenom;
@@ -52,8 +49,20 @@ public class Client {
         compteurClients++;
     }
 
+    public int calculerAge(int anneeCourante) {
+        return anneeCourante - anneeNaissance;
+    }
+
+    public double calculerRemise() {
+        return 0.0;
+    }
+
+    public static int getCompteurClients() {
+        return compteurClients;
+    }
+
     public String getNom() {
-        return this.nom;
+        return nom;
     }
 
     public void setNom(String nom) {
@@ -61,7 +70,7 @@ public class Client {
     }
 
     public String getPrenom() {
-        return this.prenom;
+        return prenom;
     }
 
     public void setPrenom(String prenom) {
@@ -69,11 +78,11 @@ public class Client {
     }
 
     public String getNumeroPermis() {
-        return this.numeroPermis;
+        return numeroPermis;
     }
 
     public String getTelephone() {
-        return this.telephone;
+        return telephone;
     }
 
     public void setTelephone(String telephone) {
@@ -81,55 +90,32 @@ public class Client {
     }
 
     public int getAnneeNaissance() {
-        return this.anneeNaissance;
+        return anneeNaissance;
     }
 
     public void setAnneeNaissance(int anneeNaissance) {
-        if (anneeNaissance > 1900 && anneeNaissance <= 2026) {
-            this.anneeNaissance = anneeNaissance;
+        if (anneeNaissance < 1900) {
+            System.out.println("Erreur : année de naissance invalide");
         } else {
-            System.out.println("Erreur : annee de naissance invalide.");
+            this.anneeNaissance = anneeNaissance;
         }
-    }
-
-    public static int getCompteurClients() {
-        return compteurClients;
-    }
-
-    public int calculerAge(int anneeCourante) {
-        return anneeCourante - this.anneeNaissance;
-    }
-
-    public void afficherInfos() {
-        System.out.println(this.toString());
     }
 
     @Override
     public String toString() {
-        return this.prenom + " " + this.nom + " (Permis : " + this.numeroPermis
-                + ", Tel : " + this.telephone + ", Ne en " + this.anneeNaissance + ")";
+        return prenom + " " + nom + " (Permis: " + numeroPermis + ", Tél: " + telephone + ", Né en " + anneeNaissance + ")";
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || this.getClass() != obj.getClass()) {
-            return false;
-        }
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
         Client autre = (Client) obj;
-        if (this.numeroPermis == null) {
-            return autre.numeroPermis == null;
-        }
         return this.numeroPermis.equals(autre.numeroPermis);
     }
 
     @Override
     public int hashCode() {
-        if (this.numeroPermis == null) {
-            return 0;
-        }
-        return this.numeroPermis.hashCode();
+        return Objects.hash(numeroPermis);
     }
 }
