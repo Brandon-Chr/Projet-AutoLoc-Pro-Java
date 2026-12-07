@@ -49,6 +49,20 @@ public class VehiculeLuxe extends Voiture {
     }
 
     @Override
+    public String getCategorie() {
+        return "VehiculeLuxe";
+    }
+
+    @Override
+    public double calculerTarifLocation(int nbJours) {
+        double total = super.calculerTarifLocation(nbJours) * 1.5;
+        if (chauffeurInclus) {
+            total += 80.0 * nbJours;
+        }
+        return total;
+    }
+
+    @Override
     public String toString() {
         String liste = "";
         if (options != null) {

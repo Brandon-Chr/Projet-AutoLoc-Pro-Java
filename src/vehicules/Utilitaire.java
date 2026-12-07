@@ -1,14 +1,18 @@
 package vehicules;
 
-public class Utilitaire extends Vehicule {
+import interfaces.Maintenable;
+
+public class Utilitaire extends Vehicule implements Maintenable {
     private double volumeChargement;
     private double capaciteCharge;
+    private int kmProchainEntretien;
 
     public Utilitaire() {
         super();
         System.out.println("Constructeur Utilitaire par défaut appelé");
         this.volumeChargement = 0.0;
         this.capaciteCharge = 0.0;
+        this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
     public Utilitaire(String immat, String marque, String modele, double tarif,
@@ -17,6 +21,7 @@ public class Utilitaire extends Vehicule {
         System.out.println("Constructeur Utilitaire appelé");
         this.volumeChargement = volume;
         this.capaciteCharge = capacite;
+        this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
     }
 
     public Utilitaire(Utilitaire u) {
@@ -25,6 +30,11 @@ public class Utilitaire extends Vehicule {
         if (u != null) {
             this.volumeChargement = u.volumeChargement;
             this.capaciteCharge = u.capaciteCharge;
+            this.kmProchainEntretien = u.kmProchainEntretien;
+        } else {
+            this.volumeChargement = 0.0;
+            this.capaciteCharge = 0.0;
+            this.kmProchainEntretien = KM_ENTRE_ENTRETIENS;
         }
     }
 
@@ -44,8 +54,40 @@ public class Utilitaire extends Vehicule {
         this.capaciteCharge = capaciteCharge;
     }
 
+    public int getKmProchainEntretien() {
+        return kmProchainEntretien;
+    }
+
     public boolean peutTransporter(double poidsKg) {
         return poidsKg <= capaciteCharge;
+    }
+
+    @Override
+    public String getCategorie() {
+        return "Utilitaire";
+    }
+
+    @Override
+    public double calculerTarifLocation(int nbJours) {
+        return tarifJournalier * nbJours + 20.0;
+    }
+
+    @Override
+    public void planifierEntretien(int kmProchainEntretien) {
+        this.kmProchainEntretien = kmProchainEntretien;
+    }
+
+    @Override
+    public boolean necessiteEntretien() {
+        return kilometrage >= kmProchainEntretien;
+    }
+
+    @Override
+    public void effectuerEntretien() {
+        this.etat = EtatVehicule.EN_MAINTENANCE;
+        journaliser("Entretien effectué");
+        this.kmProchainEntretien = this.kilometrage + KM_ENTRE_ENTRETIENS;
+        this.etat = EtatVehicule.DISPONIBLE;
     }
 
     @Override

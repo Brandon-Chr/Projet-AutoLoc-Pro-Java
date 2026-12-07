@@ -1,5 +1,6 @@
 package test;
 
+import interfaces.Maintenable;
 import java.util.Scanner;
 import vehicules.Moto;
 import vehicules.Utilitaire;
@@ -17,32 +18,32 @@ public class TestVehicules {
         System.out.print("Modèle du véhicule : ");
         String modele = sc.nextLine();
 
-        Vehicule vDefaut = new Vehicule();
+        Voiture vDefaut = new Voiture();
         vDefaut.afficherInfos();
 
-        Vehicule v1 = new Vehicule("AB-123-CD", marque, modele, 35.0);
+        Voiture v1 = new Voiture("AB-123-CD", marque, modele, 35.0, 5, "Essence", false);
         v1.afficherInfos();
         v1.rouler(250);
         System.out.print("Après 250 km : ");
         v1.afficherInfos();
 
-        Vehicule vCopie = new Vehicule(v1);
+        Voiture vCopie = new Voiture(v1);
         vCopie.afficherInfos();
 
         System.out.println("\nEtape 2");
         v1.setTarifJournalier(-15);
         v1.setKilometrage(-100);
 
-        Vehicule a = new Vehicule("EF-456-GH", "Peugeot", "208", 40.0);
-        Vehicule b = new Vehicule("EF-456-GH", "Peugeot", "208", 40.0);
+        Voiture a = new Voiture("EF-456-GH", "Peugeot", "208", 40.0, 5, "Essence", false);
+        Voiture b = new Voiture("EF-456-GH", "Peugeot", "208", 40.0, 5, "Diesel", true);
         System.out.println("a == b : " + (a == b));
         System.out.println("a.equals(b) : " + a.equals(b));
         System.out.println("Total véhicules créés : " + Vehicule.getCompteurVehicules());
 
         Vehicule[] tab = {
-                new Vehicule("AA-101-AA", "Renault", "Clio", 35.0),
-                new Vehicule("BB-202-BB", "Ford", "Fiesta", 32.0),
-                new Vehicule("CC-303-CC", "Opel", "Corsa", 34.0)
+                new Voiture("AA-101-AA", "Renault", "Clio", 35.0, 5, "Essence", false),
+                new Moto("BB-202-BB", "Honda", "CB500", 32.0, 471),
+                new Utilitaire("CC-303-CC", "Citroen", "Jumpy", 50.0, 6.0, 1000)
         };
         for (Vehicule v : tab) {
             System.out.println(v);
@@ -66,6 +67,22 @@ public class TestVehicules {
             if (v instanceof Utilitaire) {
                 Utilitaire u = (Utilitaire) v;
                 System.out.println("Peut transporter 800 kg : " + u.peutTransporter(800));
+            }
+        }
+
+        System.out.println("\nEtape 4");
+        flotte[0].souscrireAssurance(500.0);
+        System.out.println("Assuré : " + flotte[0].estAssure() + ", prime/jour : " + flotte[0].calculerPrimeAssurance() + " EUR");
+
+        flotte[0].rouler(12000);
+        for (Vehicule v : flotte) {
+            System.out.println(v.getCategorie() + " - Tarif 7 jours : " + v.calculerTarifLocation(7) + " EUR");
+            if (v instanceof Maintenable) {
+                Maintenable m = (Maintenable) v;
+                if (m.necessiteEntretien()) {
+                    System.out.println("Entretien nécessaire pour : " + v.getImmatriculation());
+                    m.effectuerEntretien();
+                }
             }
         }
 
