@@ -186,8 +186,14 @@ public abstract class Vehicule implements Assurable, Reservable {
 
     @Override
     public void reserver(Client client, int dureeJours) {
+        if (client == null || dureeJours <= 0) {
+            System.out.println("Erreur : client ou durée invalide");
+            return;
+        }
+
         if (estDisponiblePourReservation()) {
             this.etat = EtatVehicule.LOUE;
+            journaliser("Véhicule réservé pour " + dureeJours + " jours");
         } else {
             System.out.println("Véhicule non disponible pour la location");
         }
@@ -195,7 +201,12 @@ public abstract class Vehicule implements Assurable, Reservable {
 
     @Override
     public void libererReservation() {
-        this.etat = EtatVehicule.DISPONIBLE;
+        if (this.etat == EtatVehicule.LOUE) {
+            this.etat = EtatVehicule.DISPONIBLE;
+            journaliser("Réservation libérée");
+        } else {
+            System.out.println("Ce véhicule n'est pas actuellement loué");
+        }
     }
 
     @Override
@@ -207,9 +218,14 @@ public abstract class Vehicule implements Assurable, Reservable {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (!(obj instanceof Vehicule)) return false;
+
         Vehicule autre = (Vehicule) obj;
-        return this.immatriculation.equalsIgnoreCase(autre.immatriculation);
+
+        return Objects.equals(
+                this.immatriculation,
+                autre.immatriculation
+        );
     }
 
     @Override

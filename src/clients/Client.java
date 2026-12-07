@@ -109,9 +109,10 @@ public class Client {
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (!(obj instanceof Client)) return false;
         Client autre = (Client) obj;
-        return this.numeroPermis.equals(autre.numeroPermis);
+
+        return Objects.equals(this.numeroPermis, autre.numeroPermis);
     }
 
     @Override
