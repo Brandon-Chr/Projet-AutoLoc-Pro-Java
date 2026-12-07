@@ -1,9 +1,11 @@
 package vehicules;
 
+/** Voiture haut de gamme, avec chauffeur éventuel et options. */
 public class VehiculeLuxe extends Voiture {
     private boolean chauffeurInclus;
     private String[] options;
 
+    /** Construit un véhicule de luxe par défaut. */
     public VehiculeLuxe() {
         super();
         System.out.println("Constructeur VehiculeLuxe par défaut appelé");
@@ -11,6 +13,7 @@ public class VehiculeLuxe extends Voiture {
         this.options = new String[0];
     }
 
+    /** Construit un véhicule de luxe avec tous ses attributs. */
     public VehiculeLuxe(String immat, String marque, String modele, double tarif,
                         int places, String carburant, boolean auto,
                         boolean chauffeur, String[] options) {
@@ -20,6 +23,7 @@ public class VehiculeLuxe extends Voiture {
         this.options = options;
     }
 
+    /** Constructeur de copie. */
     public VehiculeLuxe(VehiculeLuxe v) {
         super(v);
         System.out.println("Constructeur de copie VehiculeLuxe appelé");
@@ -32,27 +36,33 @@ public class VehiculeLuxe extends Voiture {
         }
     }
 
+    /** Indique si un chauffeur est inclus. */
     public boolean isChauffeurInclus() {
         return chauffeurInclus;
     }
 
+    /** Modifie l'option chauffeur. */
     public void setChauffeurInclus(boolean chauffeurInclus) {
         this.chauffeurInclus = chauffeurInclus;
     }
 
+    /** Retourne les options du véhicule. */
     public String[] getOptions() {
         return options;
     }
 
+    /** Modifie les options du véhicule. */
     public void setOptions(String[] options) {
         this.options = options;
     }
 
+    /** Retourne la catégorie : VehiculeLuxe. */
     @Override
     public String getCategorie() {
         return "VehiculeLuxe";
     }
 
+    /** Calcule le tarif : tarif voiture x 1,5, + 80 EUR/jour avec chauffeur. */
     @Override
     public double calculerTarifLocation(int nbJours) {
         double total = super.calculerTarifLocation(nbJours) * 1.5;
@@ -62,6 +72,7 @@ public class VehiculeLuxe extends Voiture {
         return total;
     }
 
+    /** Retourne une description du véhicule de luxe. */
     @Override
     public String toString() {
         String liste = "";

@@ -10,6 +10,7 @@ import vehicules.EtatVehicule;
 import interfaces.Maintenable;
 import java.util.ArrayList;
 
+/** Gère la flotte, les clients et les contrats de l'agence. */
 public class AgenceLocation {
 
     private Vehicule[] flotte;
@@ -20,6 +21,7 @@ public class AgenceLocation {
     private int nbContrats;
 
     //Constructeur bien beau :
+    /** Crée une agence avec les capacités données. */
     public AgenceLocation(int capV, int capC, int capCo) {
         this.flotte = new Vehicule[capV];
         this.clients = new Client[capC];
@@ -31,6 +33,7 @@ public class AgenceLocation {
     }
 
     //ajouter vehicule
+    /** Ajoute un véhicule (refusé si doublon ou flotte pleine). */
     public boolean ajouterVehicule(Vehicule v) {
 
         if (v == null || nbVehicules >= flotte.length) {
@@ -53,6 +56,7 @@ public class AgenceLocation {
     }
 
     // ajouter client
+    /** Ajoute un client (refusé si doublon ou tableau plein). */
     public boolean ajouterClient(Client c) {
 
         if (c == null || nbClients >= clients.length) {
@@ -76,6 +80,7 @@ public class AgenceLocation {
 
 
     //recherche
+    /** Recherche un véhicule par immatriculation (null si absent). */
     public Vehicule rechercherParImmatriculation(String immat) {
         for (int i=0; i<nbVehicules; i++) {
             if(flotte[i].getImmatriculation().equals(immat)) {
@@ -84,6 +89,7 @@ public class AgenceLocation {
         }
         return null;
     }
+    /** Recherche un client par numéro de permis (null si absent). */
     public Client rechercherClientParPermis(String numeroPermis) {
 
         for (int i = 0; i < nbClients; i++) {
@@ -97,6 +103,7 @@ public class AgenceLocation {
     }
 
     //affichage flotte :
+    /** Affiche tous les véhicules de la flotte. */
     public void afficherFlotte() {
 
         for (int i = 0; i < nbVehicules; i++) {
@@ -105,6 +112,7 @@ public class AgenceLocation {
     }
 
     //filtrage
+    /** Affiche les véhicules disponibles. */
     public void afficherVehiculesDisponibles(){
         for (int i = 0; i < nbVehicules; i++) {
 
@@ -115,6 +123,7 @@ public class AgenceLocation {
     }
 
     //location
+    /** Loue un véhicule à un client (null si la location est refusée). */
     public ContratLocation louerVehicule(
             Client c, Vehicule v, int dateDebut, int duree) {
 
@@ -145,6 +154,7 @@ public class AgenceLocation {
     }
 
     //retour
+    /** Clôture le contrat en cours d'un véhicule. */
     public boolean retournerVehicule(String immat) {
 
         Vehicule v = rechercherParImmatriculation(immat);
@@ -171,6 +181,7 @@ public class AgenceLocation {
     }
 
     //statistiques
+    /** Affiche le chiffre d'affaires, le taux d'occupation et les véhicules à réviser. */
     public void afficherStatistiques() {
 
         double chiffreAffaires = 0.0;
@@ -213,6 +224,7 @@ public class AgenceLocation {
     }
 
     //comptage
+    /** Affiche le nombre de véhicules par catégorie. */
     public void compterVehiculesParCategorie() {
 
         int nbVoitures = 0;
@@ -244,6 +256,7 @@ public class AgenceLocation {
     }
 
     //filtrage
+    /** Affiche les véhicules dont l'entretien est nécessaire. */
     public void afficherVehiculesAEntretenir() {
 
         for (int i = 0; i < nbVehicules; i++) {
@@ -260,6 +273,7 @@ public class AgenceLocation {
     }
 
     //entretien
+    /** Effectue l'entretien d'un véhicule maintenable. */
     public boolean effectuerEntretien(String immat) {
 
         Vehicule v = rechercherParImmatriculation(immat);
@@ -289,6 +303,7 @@ public class AgenceLocation {
     }
 
     //catalogue
+    /** Affiche les véhicules regroupés par catégorie. */
     public void afficherCatalogueParCategorie() {
 
         String[] categories = new String[nbVehicules];
@@ -329,6 +344,7 @@ public class AgenceLocation {
     }
 
     //historique
+    /** Affiche les contrats d'un client. */
     public void afficherHistoriqueClient(String numeroPermis) {
 
         Client c = rechercherClientParPermis(numeroPermis);
